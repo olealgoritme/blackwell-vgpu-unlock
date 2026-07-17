@@ -1,0 +1,31 @@
+#cloud-config
+hostname: vgpu-guest
+disable_root: false
+ssh_pwauth: true
+
+users:
+  - name: ubuntu
+    groups: [sudo]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+
+chpasswd:
+  expire: false
+  users:
+    - name: ubuntu
+      password: ubuntu
+      type: text
+    - name: root
+      password: root
+      type: text
+
+# NOTE: do NOT add a bootcmd that runs `systemctl enable --now serial-getty@ttyS0`
+# during the init-network stage  -  it deadlocks cloud-init (capture=False, blocks boot).
+# The cloud image's grub already has `console=tty1 console=ttyS0`, so serial works.
+
+runcmd:
+  - echo "=== CLOUD-INIT RUNCMD REACHED ===" > /dev/ttyS0
+  - lspci -nn | grep -i nvidia > /dev/ttyS0 2>&1 || echo "no nvidia in lspci" > /dev/ttyS0
+
+final_message: "CLOUD-INIT FINISHED after $UPTIME seconds"

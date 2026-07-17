@@ -1,0 +1,23 @@
+# e2e.conf.example  -  copy to scripts/e2e.conf and edit for YOUR system.
+#
+#   cp scripts/e2e.conf.example scripts/e2e.conf
+#   $EDITOR scripts/e2e.conf
+#
+# scripts/e2e.conf is gitignored, so your machine-specific values never get
+# committed. Every value here is optional; anything unset is auto-detected
+# (PF/VF) or causes the guest CUDA test to be skipped (VM_NAME).
+
+# --- GPU / vGPU (usually auto-detected; only set if detection is wrong) -------
+# GPU_PCI_ID=10de:2b85            # RTX 5090 (GB202). Leave default unless spoofed.
+# PF=0000:01:00.0                 # physical function PCI address (auto by default)
+# VF=0000:01:00.2                 # virtual function PCI address (auto: <PF>/virtfn0)
+# VGPU_TYPE=1525                  # 1525=DC-8Q/8GB, 1534=DC-24Q, etc.
+
+# --- Guest VM for the CUDA test (REQUIRED to run step 5) ----------------------
+# VM_NAME=my-vgpu-guest           # your libvirt domain name (virsh list --all)
+# GUEST_SSH=ubuntu@192.168.122.50 # ssh target in the guest (auto = DHCP lease lookup)
+# GUEST_PW=ubuntu                 # guest ssh password (uses sshpass; omit for key auth)
+
+# --- Test tuning -------------------------------------------------------------
+# POWER_IDLE_MARGIN_W=30          # min watts over idle that proves CUDA actually ran
+# ASSUME_YES=1                    # skip the "proceed?" confirmation prompt

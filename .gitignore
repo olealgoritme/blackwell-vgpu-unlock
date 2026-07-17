@@ -1,0 +1,32 @@
+# Internal research / reverse-engineering (NOT published)
+# All the RE, firmware analysis, probes, and session notes that led to the
+# working setup. Kept on disk for our own reference; not part of the public repo.
+docs/internal/
+tools/
+reference/
+
+# NVIDIA drivers (license-gated / large - users supply their own)
+drivers/*.run
+drivers/*.zip
+guest/*.run
+guest/*.exe
+
+# VM images / ISOs / disks (large)
+vm/*.img
+vm/*.qcow2
+vm/*.iso
+vm/**/*.iso
+vm/**/*.qcow2
+vm/**/*.exe
+vm/win11/Win11.iso
+
+# Build output
+work/
+hook/*.so
+hook/test/test_hook
+**/target/
+*.part
+*.o
+
+# Local machine-specific e2e config (copy from scripts/e2e.conf.example)
+scripts/e2e.conf

@@ -1,0 +1,10 @@
+# vgpu_unlock hook config  ->  install as /etc/vgpu_unlock/config.toml
+# Read by the C hook (hook/vgpu_unlock.c). RTX 5090 (0x2B85) impersonates the
+# RTX PRO 6000 Blackwell (0x2BB5), same GB202 die, so the host driver uses the
+# PRO 6000's existing NVIDIA-signed vgpuConfig entry.
+# Only these keys are read; a full TOML parser is not required.
+unlock = true
+
+[pci_info_map.0x2B85]
+device_id     = 0x2BB5
+sub_system_id = 0x204E
